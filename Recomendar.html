@@ -108,13 +108,13 @@
       height: 66px;
       flex-shrink: 0;
       border-radius: 50%;
-      background: radial-gradient(circle, 
-        #faf6f0 12%, 
-        #c87d55 14%, 
-        #c87d55 28%, 
-        #2b2623 30%, 
-        #1a1715 58%, 
-        #2e2926 60%, 
+      background: radial-gradient(circle,
+        #faf6f0 12%,
+        #c87d55 14%,
+        #c87d55 28%,
+        #2b2623 30%,
+        #1a1715 58%,
+        #2e2926 60%,
         #1a1715 100%);
       box-shadow: 0 4px 12px rgba(0,0,0,0.2);
       animation: girarLento 6s linear infinite;
@@ -457,7 +457,7 @@
 
       const asunto = encodeURIComponent(`🎵 Recomendación: ${cancion}`);
 
-const cuerpo = encodeURIComponent(
+      const cuerpo = encodeURIComponent(
 `Hola Víctor,
 
 De parte de: ${nombre}
@@ -467,9 +467,9 @@ Vibra: ${vibra}
 
 Motivo:
 ${mensaje}`
-);
+      );
 
-window.location.href = `mailto:vemmanuel0987@gmail.com?subject=${asunto}&body=${cuerpo}`;
+      window.location.href = `mailto:vemmanuel0987@gmail.com?subject=${asunto}&body=${cuerpo}`;
     });
 
     btnVolver.addEventListener('click', (e) => {
