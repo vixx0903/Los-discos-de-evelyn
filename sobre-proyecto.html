@@ -143,21 +143,26 @@
       50% { transform: scale(1.45); opacity: 0.45; }
     }
 
-    .contenedor-tarjeta {
-      max-width: 720px;
+    .contenedor-tarjetas {
+      max-width: 1180px;
       margin: 44px auto 0;
-      padding: 0 20px;
+      padding: 0 24px;
       position: relative;
       z-index: 10;
-      perspective: 1100px;
-      animation: entrarTarjeta 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
 
-    /* Tarjeta Coleccionista con Tilt 3D y Brillo */
+    .grid-carpetas {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      perspective: 1100px;
+    }
+
+    /* Tarjeta / Carpeta Coleccionista con Tilt 3D y Brillo */
     .tarjeta-presentacion {
       background: linear-gradient(165deg, #ffffff 0%, #fffcf7 65%, #fbf3e8 100%);
       border-radius: 30px;
-      padding: 38px 38px 34px;
+      padding: 34px 32px 30px;
       box-shadow:
         0 22px 50px rgba(61, 44, 32, 0.11),
         0 2px 6px rgba(61, 44, 32, 0.04),
@@ -167,7 +172,12 @@
       position: relative;
       overflow: hidden;
       transform-style: preserve-3d;
+      animation: entrarTarjeta 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
       transition: transform 0.18s ease-out, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .tarjeta-presentacion:nth-child(2) {
+      animation-delay: 0.12s;
     }
 
     .tarjeta-presentacion:hover {
@@ -197,22 +207,24 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       position: relative;
       z-index: 2;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .sello-edicion {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
-      letter-spacing: 1.8px;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
       color: var(--acento-terracota);
       background: #f5ebe0;
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 50px;
       border: 1px solid rgba(200, 125, 85, 0.2);
     }
@@ -227,7 +239,7 @@
 
     .codigo-serie {
       font-family: monospace;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: #9b8575;
       letter-spacing: 1px;
@@ -237,25 +249,25 @@
     .tarjeta-header {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 20px;
       border-bottom: 1.5px dashed #e3d3c1;
-      padding-bottom: 26px;
-      margin-bottom: 26px;
+      padding-bottom: 22px;
+      margin-bottom: 22px;
       position: relative;
       z-index: 2;
     }
 
     .tocadiscos-mini {
       position: relative;
-      width: 96px;
-      height: 96px;
+      width: 86px;
+      height: 86px;
       flex-shrink: 0;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       background: #f4ebe0;
-      border-radius: 22px;
+      border-radius: 20px;
       border: 1.5px solid #e6d5c1;
       box-shadow: inset 0 2px 6px rgba(61, 44, 32, 0.08), 0 8px 18px rgba(61, 44, 32, 0.08);
       transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -266,8 +278,8 @@
     }
 
     .mini-vinilo {
-      width: 76px;
-      height: 76px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
       background:
         conic-gradient(from 45deg, rgba(255,255,255,0.14) 0deg, transparent 40deg, rgba(255,255,255,0.1) 180deg, transparent 220deg),
@@ -286,9 +298,9 @@
     /* Brazo / aguja decorativa */
     .brazo-aguja {
       position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 34px;
+      top: 9px;
+      right: 9px;
+      width: 30px;
       height: 4px;
       background: linear-gradient(90deg, #b8a392, #5c4332);
       border-radius: 4px;
@@ -303,17 +315,18 @@
       position: absolute;
       right: -3px;
       top: -3px;
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: var(--acento-terracota);
       border: 2px solid #ffffff;
     }
 
-    .header-texto h1 {
+    .header-texto h1,
+    .header-texto h2 {
       font-family: 'Playfair Display', serif;
       margin: 0 0 6px;
-      font-size: 1.95rem;
+      font-size: 1.65rem;
       color: var(--cafe-oscuro);
       line-height: 1.15;
     }
@@ -321,7 +334,7 @@
     .header-texto p {
       margin: 0 0 10px;
       color: var(--cafe-medio);
-      font-size: 0.96rem;
+      font-size: 0.9rem;
       line-height: 1.45;
     }
 
@@ -355,19 +368,19 @@
     .grid-datos {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      gap: 12px;
       position: relative;
       z-index: 2;
     }
 
     .dato-escolar {
       background: rgba(250, 246, 240, 0.85);
-      padding: 15px 18px;
+      padding: 14px 15px;
       border-radius: 18px;
       border: 1.5px solid #efe4d6;
       display: flex;
       align-items: flex-start;
-      gap: 13px;
+      gap: 11px;
       transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
                   background-color 0.25s ease,
                   border-color 0.25s ease,
@@ -386,14 +399,14 @@
     }
 
     .dato-icono {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       background: linear-gradient(135deg, #f3e4d3 0%, #ead6c0 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       flex-shrink: 0;
     }
 
@@ -405,15 +418,15 @@
     }
 
     .dato-etiqueta {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.9px;
       color: var(--acento-terracota);
     }
 
     .dato-valor {
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       font-weight: 700;
       color: var(--cafe-oscuro);
       word-wrap: break-word;
@@ -423,9 +436,9 @@
     .etiquetas {
       display: flex;
       flex-wrap: wrap;
-      gap: 9px;
-      margin-top: 24px;
-      padding-top: 20px;
+      gap: 8px;
+      margin-top: 22px;
+      padding-top: 18px;
       border-top: 1px solid #f0e6d8;
       position: relative;
       z-index: 2;
@@ -434,9 +447,9 @@
     .tag {
       background-color: #f3e8da;
       color: #5c4332;
-      padding: 7px 15px;
+      padding: 6px 13px;
       border-radius: 50px;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 700;
       border: 1px solid rgba(200, 125, 85, 0.18);
       transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
@@ -460,7 +473,7 @@
       align-items: center;
       gap: 14px;
       flex-wrap: wrap;
-      margin-top: 30px;
+      margin-top: 34px;
     }
 
     .btn-volver {
@@ -577,6 +590,14 @@
       color: #ffffff;
     }
 
+    @media (max-width: 960px) {
+      .grid-carpetas {
+        grid-template-columns: 1fr;
+        max-width: 680px;
+        margin: 0 auto;
+      }
+    }
+
     @media (max-width: 640px) {
       nav {
         padding: 14px 18px;
@@ -617,145 +638,233 @@
     <div class="menu-links">
       <a href="index.html">Inicio</a>
       <a href="discos-base.html">Discos</a>
-      <a href="sobre-proyecto.html" class="activo">Sobre el proyecto</a>
+      <a href="sobre-proyecto.html" class="activo">Sobre los proyectos</a>
     </div>
   </nav>
 
-  <main class="contenedor-tarjeta">
-    <section class="tarjeta-presentacion" id="tarjeta3D">
-      <div class="brillo-tarjeta" id="brilloTarjeta"></div>
+  <main class="contenedor-tarjetas">
+    <div class="grid-carpetas">
 
-      <div class="barra-edicion">
-        <span class="sello-edicion"><span class="punto-vivo"></span> Backstage Pass · Colección</span>
-        <span class="codigo-serie">CBTIS34 // 5AVP</span>
-      </div>
+      <!-- Carpeta 1: Victor Emmanuel Barron Fernandez -->
+      <section class="tarjeta-presentacion">
+        <div class="brillo-tarjeta"></div>
 
-      <div class="tarjeta-header">
-        <div class="tocadiscos-mini" id="tocadiscosMini" title="Haz clic para encender o pausar la música">
-          <div class="mini-vinilo" id="miniVinilo"></div>
-          <div class="brazo-aguja"></div>
+        <div class="barra-edicion">
+          <span class="sello-edicion"><span class="punto-vivo"></span> Backstage Pass · Creador 01</span>
+          <span class="codigo-serie">CBTIS34 // 5AVP</span>
         </div>
-        <div class="header-texto">
-          <h1>Tarjeta de Presentación</h1>
-          <p>Datos escolares, autoría y detalles técnicos del proyecto</p>
-          <div class="mini-ecualizador" aria-hidden="true">
-            <i></i><i></i><i></i><i></i>
+
+        <div class="tarjeta-header">
+          <div class="tocadiscos-mini" title="Haz clic para encender o pausar la música">
+            <div class="mini-vinilo"></div>
+            <div class="brazo-aguja"></div>
           </div>
-        </div>
-      </div>
-
-      <div class="grid-datos">
-        <div class="dato-escolar ancho-completo">
-          <div class="dato-icono">👤</div>
-          <div class="dato-info">
-            <span class="dato-etiqueta">Autor / Nombre</span>
-            <span class="dato-valor">Victor Emmanuel Barron Fernandez</span>
+          <div class="header-texto">
+            <h1>Tarjetas de Presentación</h1>
+            <p>Nuestros datos escolares, autorías y detalles técnicos de los proyectos</p>
+            <div class="mini-ecualizador" aria-hidden="true">
+              <i></i><i></i><i></i><i></i>
+            </div>
           </div>
         </div>
 
-        <div class="dato-escolar">
-          <div class="dato-icono">🏫</div>
-          <div class="dato-info">
-            <span class="dato-etiqueta">Institución / Escuela</span>
-            <span class="dato-valor">CBTis34</span>
+        <div class="grid-datos">
+          <div class="dato-escolar ancho-completo">
+            <div class="dato-icono">👤</div>
+            <div class="dato-info">
+              <span class="dato-etiqueta">Autores / Nombres</span>
+              <span class="dato-valor">Victor Emmanuel Barron Fernandez</span>
+            </div>
+          </div>
+
+          <div class="dato-escolar">
+            <div class="dato-icono">🏫</div>
+            <div class="dato-info">
+              <span class="dato-etiqueta">Instituciones / Escuelas</span>
+              <span class="dato-valor">CBTis34</span>
+            </div>
+          </div>
+
+          <div class="dato-escolar">
+            <div class="dato-icono">💻</div>
+            <div class="dato-info">
+              <span class="dato-etiqueta">Especialidades / Áreas</span>
+              <span class="dato-valor">Programacion</span>
+            </div>
+          </div>
+
+          <div class="dato-escolar">
+            <div class="dato-icono">🎓</div>
+            <div class="dato-info">
+              <span class="dato-etiqueta">Semestres / Grados</span>
+              <span class="dato-valor">5AVP</span>
+            </div>
+          </div>
+
+          <div class="dato-escolar">
+            <div class="dato-icono">📚</div>
+            <div class="dato-info">
+              <span class="dato-etiqueta">Materias / Proyectos</span>
+              <span class="dato-valor">CAW</span>
+            </div>
+          </div>
+
+          <div class="dato-escolar ancho-completo">
+            <div class="dato-icono">🎧</div>
+            <div class="dato-info">
+              <span class="dato-etiqueta">Sobre los sitios</span>
+              <span class="dato-valor">proyectos musicales (hobbies).</span>
+            </div>
           </div>
         </div>
 
-        <div class="dato-escolar">
-          <div class="dato-icono">💻</div>
-          <div class="dato-info">
-            <span class="dato-etiqueta">Especialidad / Área</span>
-            <span class="dato-valor">Programacion</span>
+        <div class="etiquetas">
+          <span class="tag">💻 HTML5</span>
+          <span class="tag">🎨 CSS3</span>
+          <span class="tag">⚡ JavaScript</span>
+          <span class="tag">🎵 Audios Interactivos</span>
+          <span class="tag">💿 Vinilos & Clips</span>
+        </div>
+      </section>
+
+      <!-- Carpeta 2: Yaqueline Ontiveros Rodriguez -->
+      <section class="tarjeta-presentacion">
+        <div class="brillo-tarjeta"></div>
+
+        <div class="barra-edicion">
+          <span class="sello-edicion"><span class="punto-vivo"></span> Backstage Pass · Creadora 02</span>
+          <span class="codigo-serie">CBTIS34 // 5AVP</span>
+        </div>
+
+        <div class="tarjeta-header">
+          <div class="tocadiscos-mini" title="Haz clic para encender o pausar la música">
+            <div class="mini-vinilo"></div>
+            <div class="brazo-aguja"></div>
+          </div>
+          <div class="header-texto">
+            <h2>Tarjetas de Presentación</h2>
+            <p>Nuestros datos escolares, autorías y detalles técnicos de los proyectos</p>
+            <div class="mini-ecualizador" aria-hidden="true">
+              <i></i><i></i><i></i><i></i>
+            </div>
           </div>
         </div>
 
-        <div class="dato-escolar">
-          <div class="dato-icono">🎓</div>
-          <div class="dato-info">
-            <span class="dato-etiqueta">Semestre / Grado</span>
-            <span class="dato-valor">5AVP</span>
+        <div class="grid-datos">
+          <div class="dato-escolar ancho-completo">
+            <div class="dato-icono">👤</div>
+            <div class="dato-info">
+              <span class="dato-etiqueta">Autores / Nombres</span>
+              <span class="dato-valor">Yaqueline Ontiveros Rodriguez</span>
+            </div>
+          </div>
+
+          <div class="dato-escolar">
+            <div class="dato-icono">🏫</div>
+            <div class="dato-info">
+              <span class="dato-etiqueta">Instituciones / Escuelas</span>
+              <span class="dato-valor">CBTis34</span>
+            </div>
+          </div>
+
+          <div class="dato-escolar">
+            <div class="dato-icono">💻</div>
+            <div class="dato-info">
+              <span class="dato-etiqueta">Especialidades / Áreas</span>
+              <span class="dato-valor">Programacion</span>
+            </div>
+          </div>
+
+          <div class="dato-escolar">
+            <div class="dato-icono">🎓</div>
+            <div class="dato-info">
+              <span class="dato-etiqueta">Semestres / Grados</span>
+              <span class="dato-valor">5AVP</span>
+            </div>
+          </div>
+
+          <div class="dato-escolar">
+            <div class="dato-icono">📚</div>
+            <div class="dato-info">
+              <span class="dato-etiqueta">Materias / Proyectos</span>
+              <span class="dato-valor">CAW</span>
+            </div>
+          </div>
+
+          <div class="dato-escolar ancho-completo">
+            <div class="dato-icono">🎧</div>
+            <div class="dato-info">
+              <span class="dato-etiqueta">Sobre los sitios</span>
+              <span class="dato-valor">proyectos musicales (hobbies).</span>
+            </div>
           </div>
         </div>
 
-        <div class="dato-escolar">
-          <div class="dato-icono">📚</div>
-          <div class="dato-info">
-            <span class="dato-etiqueta">Materia / Proyecto</span>
-            <span class="dato-valor">CAW</span>
-          </div>
+        <div class="etiquetas">
+          <span class="tag">💻 HTML5</span>
+          <span class="tag">🎨 CSS3</span>
+          <span class="tag">⚡ JavaScript</span>
+          <span class="tag">🎵 Audios Interactivos</span>
+          <span class="tag">💿 Vinilos & Clips</span>
         </div>
+      </section>
 
-        <div class="dato-escolar ancho-completo">
-          <div class="dato-icono">🎧</div>
-          <div class="dato-info">
-            <span class="dato-etiqueta">Sobre el sitio</span>
-            <span class="dato-valor">proyecto musical (hobby).</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="etiquetas">
-        <span class="tag">💻 HTML5</span>
-        <span class="tag">🎨 CSS3</span>
-        <span class="tag">⚡ JavaScript</span>
-        <span class="tag">🎵 Audio Interactivo</span>
-        <span class="tag">💿 Vinilos & Clips</span>
-      </div>
-    </section>
+    </div>
 
     <div class="acciones-inferiores">
-      <a href="index.html" class="btn-volver" id="btnVolver">⬅️ Volver al inicio</a>
-      <button type="button" class="btn-secundario" id="btnCopiarFicha">📋 Copiar ficha escolar</button>
+      <a href="index.html" class="btn-volver" id="btnVolver">⬅️ Volver a los inicios</a>
+      <button type="button" class="btn-secundario" id="btnCopiarFicha">📋 Copiar fichas escolares</button>
     </div>
   </main>
 
   <button type="button" id="btnMusicaFondo">🎵 Música: OFF</button>
 
   <div id="toastNowPlaying">
-    <span class="np-label">🎶 Esta Sonando:</span>
+    <span class="np-label">🎶 Están Sonando:</span>
     <span class="np-track">Veridis quo [Daft punk]</span>
   </div>
 
   <script>
-    /* Efecto Tilt 3D + brillo interactivo en la tarjeta */
-    const tarjeta3D = document.getElementById('tarjeta3D');
-    const brilloTarjeta = document.getElementById('brilloTarjeta');
+    /* Efecto Tilt 3D + brillo interactivo en ambas tarjetas */
+    document.querySelectorAll('.tarjeta-presentacion').forEach((tarjeta) => {
+      const brillo = tarjeta.querySelector('.brillo-tarjeta');
 
-    tarjeta3D.addEventListener('mousemove', (e) => {
-      const rect = tarjeta3D.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
+      tarjeta.addEventListener('mousemove', (e) => {
+        const rect = tarjeta.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
 
-      const rotateX = ((y - centerY) / centerY) * -4.5;
-      const rotateY = ((x - centerX) / centerX) * 4.5;
+        const rotateX = ((y - centerY) / centerY) * -4.5;
+        const rotateY = ((x - centerX) / centerX) * 4.5;
 
-      tarjeta3D.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-      brilloTarjeta.style.setProperty('--mx', `${x}px`);
-      brilloTarjeta.style.setProperty('--my', `${y}px`);
+        tarjeta.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        brillo.style.setProperty('--mx', `${x}px`);
+        brillo.style.setProperty('--my', `${y}px`);
+      });
+
+      tarjeta.addEventListener('mouseleave', () => {
+        tarjeta.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
     });
 
-    tarjeta3D.addEventListener('mouseleave', () => {
-      tarjeta3D.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
-    });
-
-    /* Botón para copiar ficha escolar */
+    /* Botón para copiar ambas fichas escolares */
     const btnCopiarFicha = document.getElementById('btnCopiarFicha');
     btnCopiarFicha.addEventListener('click', () => {
       const resumen = [
-        'Proyecto: Los discos de Evelyn',
-        'Nombre: Victor Emmanuel Barron Fernandez',
-        'Institución: CBTis34',
-        'Especialidad: Programacion',
-        'Grupo: 5AVP',
-        'Materia: CAW',
-        'Descripción: proyecto musical (hobby).'
+        'Proyectos: Los discos de Evelyn',
+        'Autores: Victor Emmanuel Barron Fernandez y Yaqueline Ontiveros Rodriguez',
+        'Instituciones: CBTis34',
+        'Especialidades: Programacion',
+        'Grupos: 5AVP',
+        'Materias: CAW',
+        'Descripciones: proyectos musicales (hobbies).'
       ].join('\n');
 
       navigator.clipboard?.writeText(resumen).then(() => {
         const textoOriginal = btnCopiarFicha.textContent;
-        btnCopiarFicha.textContent = '✅ ¡Ficha copiada!';
+        btnCopiarFicha.textContent = '✅ ¡Fichas copiadas!';
         setTimeout(() => { btnCopiarFicha.textContent = textoOriginal; }, 2000);
       });
     });
@@ -784,7 +893,7 @@
     musicaFondo.volume = 0.35;
 
     const btnMusica = document.getElementById('btnMusicaFondo');
-    const tocadiscosMini = document.getElementById('tocadiscosMini');
+    const tocadiscosMinis = document.querySelectorAll('.tocadiscos-mini');
     const toastNowPlaying = document.getElementById('toastNowPlaying');
 
     const CLAVE_ACTIVA = 'evelyn_musica_activa';
@@ -813,7 +922,9 @@
     }
 
     btnMusica.addEventListener('click', alternarMusica);
-    tocadiscosMini.addEventListener('click', alternarMusica);
+    tocadiscosMinis.forEach((tocadiscos) => {
+      tocadiscos.addEventListener('click', alternarMusica);
+    });
 
     setInterval(() => {
       if (!musicaFondo.paused) {
